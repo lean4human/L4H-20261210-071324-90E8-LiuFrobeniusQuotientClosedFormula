@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b,p$ be positive integers with $\\gcd(a,b)=1$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (a b p : ℕ), 0 < a → 0 < b → a.Coprime b → 0 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S=\\langle a,b\\rangle=\\{au+bv\\mid u,v\\in\\mathbb{N}_0\\}",
+      "id": "generated-semigroup",
+      "lean_fragment": "AddSubmonoid.closure ({a, b} : Set ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q=S/p=\\{n\\in\\mathbb{N}_0\\mid pn\\in S\\}.",
+      "id": "quotient",
+      "lean_fragment": "    let Q := (AddSubmonoid.closure ({a, b} : Set ℕ)).comap\n      ({ toFun := (p * ·), map_zero' := mul_zero p, map_add' := mul_add p } : ℕ →+ ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K&=ab,& B&=2^K,& X&=2B,& m&=\\left\\lfloor\\frac{K-1}{p}\\right\\rfloor,\\\\",
+      "id": "base-and-index",
+      "lean_fragment": "    let K := a * b\n    let B : ℕ := 2 ^ K\n    let X : ℝ := 2 * (B : ℝ)\n    let m := (⌊((K : ℝ) - 1) / (p : ℝ)⌋ : ℤ).toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H&=\\frac{X^K-1}{(X^a-1)(X^b-1)}-\\frac{1}{X-1},&\nT&=H\\frac{B^{p(m+1)}-1}{B^p-1},\\\\",
+      "id": "packed-expression",
+      "lean_fragment": "    let H : ℝ := (X ^ K - 1) / ((X ^ a - 1) * (X ^ b - 1)) - 1 / (X - 1)\n    let T : ℝ := H * (((B : ℝ) ^ (p * (m + 1)) - 1) / ((B : ℝ) ^ p - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U&=\\left\\lfloor\\frac{T}{B^{pm}}\\right\\rfloor,&\nD&=U-B\\left\\lfloor\\frac{U}{B}\\right\\rfloor .",
+      "id": "digit-extraction",
+      "lean_fragment": "    let U : ℤ := ⌊T / (B : ℝ) ^ (p * m)⌋\n    let D : ℤ := U - (B : ℤ) * ⌊(U : ℝ) / (B : ℝ)⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "g(Q)=\\left\\lfloor\\frac{\\log_2(D+\\tfrac{1}{2})}{p}\\right\\rfloor.",
+      "id": "floor-log-value",
+      "lean_fragment": "    let g : ℤ := ⌊Real.logb 2 ((D : ℝ) + 1 / 2) / (p : ℝ)⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Frobenius number $g(Q)$ is the greatest element of $\\mathbb{N}_0\\setminus Q$ when this set is nonempty.",
+      "id": "greatest-gap",
+      "lean_fragment": "      ∃ n : ℕ, g = (n : ℤ) ∧ IsGreatest {k | k ∉ Q} n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the formula, extend $g(Q)$ to $-1$ when $Q=\\mathbb{N}_0$.",
+      "id": "gap-free",
+      "lean_fragment": "(g = -1 ∧ ∀ n, n ∈ Q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with the consecutive-generator case obtained by setting $b=a+1$?",
+      "id": "consecutive-generators",
+      "lean_fragment": "  ∀ (a b p : ℕ), 0 < a → 0 < b → a.Coprime b → 0 < p →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c6184c4af83e7667a515fbf4928be1e88d1a6a1",
+  "reading": {
+    "en": {
+      "contribution": "The fixed powers, floors and base-two logarithm determine one integer. The target requires it to be the attained greatest gap or to equal −1 on the full quotient.",
+      "credit": "Feihu Liu restates the question in Open Problem 1.1 and cites earlier formulations. TrureTuring supplies and proves the specific floor-log expression formalized here.",
+      "motivation": "Liu asks for a uniform expression for the greatest gap of a quotient of a two-generator numerical semigroup, including consecutive generators and a varying positive quotient parameter.",
+      "statement": "Open Problem 1.1 asks for a uniform closed formula for $g(Q)$ and also asks about the case $b=a+1$. Define the quantities below.\n$$\n\\begin{aligned}\nK&=ab,& B&=2^K,& X&=2B,& m&=\\left\\lfloor\\frac{K-1}{p}\\right\\rfloor,\\\\\nH&=\\frac{X^K-1}{(X^a-1)(X^b-1)}-\\frac{1}{X-1},&\nT&=H\\frac{B^{p(m+1)}-1}{B^p-1},\\\\\nU&=\\left\\lfloor\\frac{T}{B^{pm}}\\right\\rfloor,&\nD&=U-B\\left\\lfloor\\frac{U}{B}\\right\\rfloor .\n\\end{aligned}\n$$\nDoes the following identity hold for every such triple $(a,b,p)$, with the consecutive-generator case obtained by setting $b=a+1$?\n$$\ng(Q)=\\left\\lfloor\\frac{\\log_2(D+\\tfrac{1}{2})}{p}\\right\\rfloor.\n$$",
+      "title": "Frobenius numbers of quotients of two-generator numerical semigroups (Liu, Open Problem 1.1)"
+    },
+    "zh": {
+      "contribution": "固定命题用乘方、向下取整和以二为底的对数确定一个整数。若商有缺口，要求该值达到最大缺口，若商无缺口，要求该值为 −1。",
+      "credit": "Feihu Liu 在开放问题 1.1 重述问题并列出早期文献。固定命题采用 TrureTuring 给出的表达式及其形式化解答。",
+      "motivation": "Liu 寻求二生成元数值半群的商的最大缺口的统一表达式，明确询问连续生成元情形，并允许正整数参数 p 变化。",
+      "statement": "开放问题 1.1 寻求 $g(Q)$ 的统一闭式公式，并特别询问 $b=a+1$ 的情形。定义下列各量。\n$$\n\\begin{aligned}\nK&=ab,& B&=2^K,& X&=2B,& m&=\\left\\lfloor\\frac{K-1}{p}\\right\\rfloor,\\\\\nH&=\\frac{X^K-1}{(X^a-1)(X^b-1)}-\\frac{1}{X-1},&\nT&=H\\frac{B^{p(m+1)}-1}{B^p-1},\\\\\nU&=\\left\\lfloor\\frac{T}{B^{pm}}\\right\\rfloor,&\nD&=U-B\\left\\lfloor\\frac{U}{B}\\right\\rfloor .\n\\end{aligned}\n$$\n对于每组满足假设的 $(a,b,p)$，下式是否成立？当生成元连续时，取 $b=a+1$。\n$$\ng(Q)=\\left\\lfloor\\frac{\\log_2(D+\\tfrac{1}{2})}{p}\\right\\rfloor.\n$$",
+      "title": "二生成元数值半群商的弗罗贝尼乌斯数闭式公式（Liu，开放问题 1.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071324-90E8-LiuFrobeniusQuotientClosedFormula",
+  "review_scope": {
+    "boundary_cases": "The target includes p=1, a=1 or b=1, m=0 and the case p belongs to S. Positive denominators and the logarithm offset keep the expression defined.",
+    "correspondence": {
+      "conclusion": "The value equals the attained greatest gap when gaps exist. If the quotient is full, the formula gives the declared extension value −1.",
+      "correspondence": "The universal identity tests the concrete closed expression selected for the source question. The consecutive case follows by setting b=a+1.",
+      "definitions": "The natural coefficient span is the additive closure of {a,b}. The quotient is its comap by multiplication by p. The auxiliary terms and floor-log expression agree with the frozen display.",
+      "hypotheses": "Lean quantifies over natural a, b and p with all three positive and only a and b coprime, as in Open Problem 1.1.",
+      "reviewer": "site-review-8a60ToM1ZCjq400j28JvxULscpnOuAruN1Xt40wYHcs",
+      "scope": "The proposition covers the full greatest-gap domain and the consecutive specialization. The adjacent genus question asks for the count of gaps.",
+      "source_statement": "Liu’s §1, Open Problem 1.1 on printed and PDF p. 3 asks for a closed formula for the Frobenius number of the quotient and expressly asks what happens when b=a+1."
+    },
+    "dependencies": "The target imports Mathlib for additive submonoids, coprimality, real arithmetic, integer floor and Real.logb. The solution cites the second conjunct of the pinned upstream theorem.",
+    "domains": "Natural coefficients and quotient elements are nonnegative. All three parameters are positive naturals. Fractions and logarithm use real arithmetic with a final integer floor.",
+    "nonvacuity": "The admissible inputs (2,3,1) and (2,3,2) exhibit a quotient with greatest gap 1 and a full quotient, respectively.",
+    "preparer": "site-publication-0c6184c4af83e7667a515fbf4928be1e88d1a6a1",
+    "reviewer": "site-review-8a60ToM1ZCjq400j28JvxULscpnOuAruN1Xt40wYHcs",
+    "source_sha256": "5b9298c768d58472caafa695d32faac7aaecbfbfd71472974b87b45f0440947d",
+    "target_digest": "6e2d0aa2c6e71ec8215133307072cb8e587992f45bee343640af38cbb9952b27"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feihu Liu"
+    ],
+    "locator": "arXiv:2607.23076v1, §1, Open Problem 1.1, printed and PDF p. 3, including its final sentence on consecutive generators.",
+    "path": "README.md",
+    "prior_credit": "Liu restates the question and cites Rosales and García-Sánchez, Open Problem 6.20, Delgado, García-Sánchez and Rosales, §3, and Cabanillas, §5.4. His Theorem 1.4 gives a residue-class formula for consecutive generators with $a>p\\ge 2$. Theorems 1.2 and 1.5 rule out uniform polynomial relations on their stated domains. TrureTuring supplies the fixed expression in powers, floors and a logarithm for the full domain, with the gap-free value $-1$.",
+    "revision": "0c6184c4af83e7667a515fbf4928be1e88d1a6a1",
+    "sha256": "5b9298c768d58472caafa695d32faac7aaecbfbfd71472974b87b45f0440947d"
+  },
+  "source_digest": "5b9298c768d58472caafa695d32faac7aaecbfbfd71472974b87b45f0440947d",
+  "sources": {
+    "README.md": {
+      "sha256": "5b9298c768d58472caafa695d32faac7aaecbfbfd71472974b87b45f0440947d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b p : ℕ), 0 < a → 0 < b → a.Coprime b → 0 < p →\n    let K := a * b\n    let B : ℕ := 2 ^ K\n    let X : ℝ := 2 * (B : ℝ)\n    let m := (⌊((K : ℝ) - 1) / (p : ℝ)⌋ : ℤ).toNat\n    let H : ℝ := (X ^ K - 1) / ((X ^ a - 1) * (X ^ b - 1)) - 1 / (X - 1)\n    let T : ℝ := H * (((B : ℝ) ^ (p * (m + 1)) - 1) / ((B : ℝ) ^ p - 1))\n    let U : ℤ := ⌊T / (B : ℝ) ^ (p * m)⌋\n    let D : ℤ := U - (B : ℤ) * ⌊(U : ℝ) / (B : ℝ)⌋\n    let g : ℤ := ⌊Real.logb 2 ((D : ℝ) + 1 / 2) / (p : ℝ)⌋\n    let Q := (AddSubmonoid.closure ({a, b} : Set ℕ)).comap\n      ({ toFun := (p * ·), map_zero' := mul_zero p, map_add' := mul_add p } : ℕ →+ ℕ)\n    (g = -1 ∧ ∀ n, n ∈ Q) ∨\n      ∃ n : ℕ, g = (n : ℤ) ∧ IsGreatest {k | k ∉ Q} n\n",
+    "state": "preparing",
+    "target_digest": "6e2d0aa2c6e71ec8215133307072cb8e587992f45bee343640af38cbb9952b27"
+  },
+  "target_id": "proposition"
+}

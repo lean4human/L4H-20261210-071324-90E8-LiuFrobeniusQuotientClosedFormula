@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses admit p=1 and a generator equal to 1. The three positivity conditions exclude zero parameters.",
+      "clause": "parameters",
+      "conclusion": "The same domain controls both gap branches and the identity for the fixed expression.",
+      "definitions": "The README uses positive integers. Lean naturals with the three strict inequalities represent exactly that domain.",
+      "dependencies": "Lean naturals and Mathlib Nat.Coprime supply the domain and the gcd-one condition.",
+      "hypotheses": "Coprimality is imposed on a and b alone. Positivity of p applies separately to the quotient parameter.",
+      "nonvacuity": "The triple a=2, b=3, p=1 satisfies all four of the numerical hypotheses.",
+      "quantifiers": "The leading universal quantifier ranges over every ordered triple of natural numbers a, b and p.",
+      "scope_and_credit": "Liu, Open Problem 1.1 on p. 3, requires two positive coprime generators and a positive quotient parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs via zero coefficients. A generator equal to one makes S the full natural domain.",
+      "clause": "generated-semigroup",
+      "conclusion": "The resulting S supplies the membership test in the quotient pullback.",
+      "definitions": "The additive closure of the pair in the naturals consists of its nonnegative integral linear combinations.",
+      "dependencies": "Mathlib AddSubmonoid.closure of a pair encodes the coefficient description, made explicit by upstream mem_pair.",
+      "hypotheses": "Positivity and coprimality give the numerical semigroup in the paper. The additive closure itself also describes the generated set without coprimality.",
+      "nonvacuity": "Both generators belong to the closure. For the pair (2,3), the natural number 1 is absent.",
+      "quantifiers": "Membership in S is witnessed by a pair of nonnegative coefficients u and v.",
+      "scope_and_credit": "This is Liu’s generated submonoid on p. 2 specialized to two positive generators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=1 this recovers S. If p belongs to S, additive closure ensures that the quotient is full.",
+      "clause": "quotient",
+      "conclusion": "An n lies in Q precisely when pn is a nonnegative combination of a and b.",
+      "definitions": "The comap along the natural additive homomorphism n ↦ p*n is the preimage of the generated submonoid.",
+      "dependencies": "The Lean homomorphism uses mul_zero and mul_add. AddSubmonoid.comap gives preimage membership.",
+      "hypotheses": "The original definition takes p positive, and the target retains that hypothesis for the quotient.",
+      "nonvacuity": "With (a,b)=(2,3), p=1 leaves 1 outside Q while p=2 gives universal membership.",
+      "quantifiers": "For each natural n, membership in Q is tested by the image p times n.",
+      "scope_and_credit": "The definition and full-quotient criterion appear in Liu, §1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=1 and p≥K each give m=0, a valid exponent index for the formula.",
+      "clause": "base-and-index",
+      "conclusion": "The resulting m is a natural exponent index. Applying toNat preserves the nonnegative integer floor on the input domain.",
+      "definitions": "The bases are K=ab, B=2^K and X=2B. The real quotient (K−1)/p is floored to m.",
+      "dependencies": "Natural exponentiation, exact casts to the reals and integer floor express the displayed operations.",
+      "hypotheses": "Since a,b,p are positive, K≥1, B≥2 and the floor defining m is nonnegative.",
+      "nonvacuity": "The admissible triple (2,3,2) gives K=6, B=64, X=128 and m=2.",
+      "quantifiers": "Each admissible triple determines exactly one choice of K, B, X and m.",
+      "scope_and_credit": "These auxiliary definitions belong to the fixed TrureTuring expression chosen to answer Liu’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the geometric factor equals one and all fractions remain defined.",
+      "clause": "packed-expression",
+      "conclusion": "The target places p*(m+1) on the numerator power of T’s geometric factor and p on its denominator power.",
+      "definitions": "H subtracts 1/(X−1) from the fraction with denominator (X^a−1)(X^b−1). T multiplies H by the displayed geometric fraction.",
+      "dependencies": "Real field operations and natural powers agree with upstream realGapValue and realPacked.",
+      "hypotheses": "Positivity of a, b and p and the bounds X≥4 and B≥2 keep every displayed denominator strictly positive.",
+      "nonvacuity": "For (a,b,p)=(2,3,2), both auxiliary expressions are defined at B=64 and X=128.",
+      "quantifiers": "For every allowed triple, the previous bases and index determine one real H and one real T.",
+      "scope_and_credit": "The two expressions come from TrureTuring. Liu’s Theorems 1.2 and 1.5 address polynomial relations on their stated domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0, B^(pm)=1. A zero remainder is included and the later offset keeps the log argument positive.",
+      "clause": "digit-extraction",
+      "conclusion": "The floor-based remainder places D between zero inclusive and B exclusive, giving the input quantity for the logarithm.",
+      "definitions": "U is floor(T/B^(pm)). D is U minus B times floor(U/B), an integer floor remainder.",
+      "dependencies": "Lean uses real floor into integers and exact casts of B and U for the divisions. This matches upstream realDigit.",
+      "hypotheses": "The positivity of B ensures B^(pm) and B are both nonzero divisors.",
+      "nonvacuity": "A positive base yields a defined remainder for every integer U, including U=0 and its remainder zero.",
+      "quantifiers": "Each fixed T, B, p and m determines a single integer U and a single integer D.",
+      "scope_and_credit": "Digit extraction is part of the team’s expression, with the same exponent and subtraction in the freeze and Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At D=0 the log input is 1/2 and floor of the divided logarithm is −1 for positive p.",
+      "clause": "floor-log-value",
+      "conclusion": "The let-bound g is the numerical right-hand side. The two gap clauses give its required interpretation as g(Q).",
+      "definitions": "Base 2 applies to the logarithm of D+1/2. The outer floor applies after dividing the logarithm by p.",
+      "dependencies": "Mathlib Real.logb 2 and integer floor implement the frozen grouping, as in upstream realFormula.",
+      "hypotheses": "The floor remainder D is nonnegative, so the offset makes the real logarithm argument positive. The divisor p is positive.",
+      "nonvacuity": "Admissible triples exist with each kind of quotient, so the equality prescribes a value in both branches.",
+      "quantifiers": "The candidate identity applies to every triple meeting the hypotheses with the same prescribed expression.",
+      "scope_and_credit": "The fixed expression gives a closed formula addressing the question. Credit for the expression and its formal proof goes to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty gap set cannot satisfy IsGreatest, so the full quotient requires its own branch.",
+      "clause": "greatest-gap",
+      "conclusion": "The integer cast of the attained maximum equals g. The conclusion both bounds all gaps and achieves that bound.",
+      "definitions": "IsGreatest asserts membership in the gap set and an upper bound on every gap.",
+      "dependencies": "The complement predicate k ∉ Q and Mathlib IsGreatest express Liu’s maximum over the natural domain.",
+      "hypotheses": "The quotient is cofinite for positive p and coprime generators. A witness in this branch certifies a nonempty gap set.",
+      "nonvacuity": "For the semigroup generated by 2 and 3 with p=1, the unique gap is 1 and the greatest gap is attained.",
+      "quantifiers": "The witness n ranges over natural numbers, and the upper bound applies to every natural k outside Q.",
+      "scope_and_credit": "The maximum convention is Liu’s on p. 2. The fixed TrureTuring declaration certifies this value for the given expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A generator equal to 1 gives the full quotient for all positive p. A proper S can also give a full quotient.",
+      "clause": "gap-free",
+      "conclusion": "The first disjunct jointly requires universal membership and the signed integer value −1.",
+      "definitions": "An empty gap set means Q is the full natural domain, represented by ∀ n, n ∈ Q.",
+      "dependencies": "The integer codomain represents −1 while the members of Q remain natural numbers.",
+      "hypotheses": "A positive p can belong to S, so the domain of Open Problem 1.1 includes full quotients.",
+      "nonvacuity": "With (a,b,p)=(2,3,2), every 2n belongs to S, so this branch applies.",
+      "quantifiers": "The universal quantifier asks for membership of every natural n in Q.",
+      "scope_and_credit": "Liu’s greatest-gap definition on p. 2 assumes a nonempty gap set. The README explicitly extends it by −1 for the fixed formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This includes p=1 and the gap-free case a=1, beyond the stated residue-class range of Theorem 1.4.",
+      "clause": "consecutive-generators",
+      "conclusion": "The expression thereby handles the consecutive-generator question across the whole positive parameter domain.",
+      "definitions": "The substitution gives the quotient of the semigroup generated by a and its successor.",
+      "dependencies": "Universal instantiation and coprimality of a natural number with its successor suffice for this specialization.",
+      "hypotheses": "Consecutive natural generators are coprime, so substitution meets all the hypotheses.",
+      "nonvacuity": "The input a=2, b=3, p=1 is admissible and its quotient has a gap.",
+      "quantifiers": "The universally quantified b can be instantiated as a+1 for each positive a and positive p.",
+      "scope_and_credit": "Liu’s final sentence in Open Problem 1.1 asks for this specialization. Theorem 1.4 gives a residue-class formula on a>p≥2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83727c3d35ad13a1fb4cb9ca3b6212cb7ed26c7cb07c88a997355c4f283faf8c",
+  "repository": "lean4human/L4H-20261210-071324-90E8-LiuFrobeniusQuotientClosedFormula",
+  "reviewer_operation": "site-review-8a60ToM1ZCjq400j28JvxULscpnOuAruN1Xt40wYHcs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specifies the complete source domain and both semigroup definitions, the eight auxiliary quantities and the real floor-log value. The target requires the attained upper bound for a nonempty gap set and the explicit −1 value on the full quotient, exhausted by its two disjuncts. The same theorem specializes to consecutive generators. This matches Liu’s Open Problem 1.1 on p. 3. The adjacent genus question has a different output, and credit for this particular expression and proof goes to the pinned TrureTuring declaration.",
+  "source_digest": "5b9298c768d58472caafa695d32faac7aaecbfbfd71472974b87b45f0440947d",
+  "target_id": "proposition"
+}
