@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071324-90E8-LiuFrobeniusQuotientClosedFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Open Problem 1.1 asks for a uniform closed formula for $g(Q)$ and also asks about the case $b=a+1$. Define the quantities below.\n$$\n\\begin{aligned}\nK&=ab,& B&=2^K,& X&=2B,& m&=\\left\\lfloor\\frac{K-1}{p}\\right\\rfloor,\\\\\nH&=\\frac{X^K-1}{(X^a-1)(X^b-1)}-\\frac{1}{X-1},&\nT&=H\\frac{B^{p(m+1)}-1}{B^p-1},\\\\\nU&=\\left\\lfloor\\frac{T}{B^{pm}}\\right\\rfloor,&\nD&=U-B\\left\\lfloor\\frac{U}{B}\\right\\rfloor .\n\\end{aligned}\n$$\nDoes the following identity hold for every such triple $(a,b,p)$, with the consecutive-generator case obtained by setting $b=a+1$?\n$$\ng(Q)=\\left\\lfloor\\frac{\\log_2(D+\\tfrac{1}{2})}{p}\\right\\rfloor.\n$$",
+          "title": "Frobenius numbers of quotients of two-generator numerical semigroups (Liu, Open Problem 1.1)",
+          "value": "The formula uses a fixed number of powers, floors, and other operations, with $p$ allowed to vary. It also gives the consecutive-generator formula by substitution."
+        },
+        "zh": {
+          "statement": "开放问题 1.1 寻求 $g(Q)$ 的统一闭式公式，并特别询问 $b=a+1$ 的情形。定义下列各量。\n$$\n\\begin{aligned}\nK&=ab,& B&=2^K,& X&=2B,& m&=\\left\\lfloor\\frac{K-1}{p}\\right\\rfloor,\\\\\nH&=\\frac{X^K-1}{(X^a-1)(X^b-1)}-\\frac{1}{X-1},&\nT&=H\\frac{B^{p(m+1)}-1}{B^p-1},\\\\\nU&=\\left\\lfloor\\frac{T}{B^{pm}}\\right\\rfloor,&\nD&=U-B\\left\\lfloor\\frac{U}{B}\\right\\rfloor .\n\\end{aligned}\n$$\n对于每组满足假设的 $(a,b,p)$，下式是否成立？当生成元连续时，取 $b=a+1$。\n$$\ng(Q)=\\left\\lfloor\\frac{\\log_2(D+\\tfrac{1}{2})}{p}\\right\\rfloor.\n$$",
+          "title": "二生成元数值半群商的弗罗贝尼乌斯数闭式公式（Liu，开放问题 1.1）",
+          "value": "公式使用固定数目的乘方、取整及其他运算，允许 $p$ 变化。代入 $b=a+1$ 即得连续生成元情形的公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Feihu Liu"
+        ],
+        "locator": "arXiv:2607.23076v1, §1, Open Problem 1.1, printed and PDF p. 3, including its final sentence on consecutive generators.",
+        "path": "README.md",
+        "prior_credit": "Liu restates the question and cites Rosales and García-Sánchez, Open Problem 6.20, Delgado, García-Sánchez and Rosales, §3, and Cabanillas, §5.4. His Theorem 1.4 gives a residue-class formula for consecutive generators with $a>p\\ge 2$. Theorems 1.2 and 1.5 rule out uniform polynomial relations on their stated domains. TrureTuring supplies the fixed expression in powers, floors and a logarithm for the full domain, with the gap-free value $-1$.",
+        "revision": "0c6184c4af83e7667a515fbf4928be1e88d1a6a1",
+        "sha256": "5b9298c768d58472caafa695d32faac7aaecbfbfd71472974b87b45f0440947d"
+      },
+      "state": "preparing",
+      "target_digest": "6e2d0aa2c6e71ec8215133307072cb8e587992f45bee343640af38cbb9952b27"
+    }
+  }
 }
