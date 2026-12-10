@@ -24,6 +24,30 @@
           "value": "公式使用固定数目的乘方、取整及其他运算，允许 $p$ 变化。代入 $b=a+1$ 即得连续生成元情形的公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes p=1, a=1 or b=1, m=0 and the case p belongs to S. Positive denominators and the logarithm offset keep the expression defined.",
+        "correspondence": {
+          "conclusion": "The value equals the attained greatest gap when gaps exist. If the quotient is full, the formula gives the declared extension value −1.",
+          "correspondence": "The universal identity tests the concrete closed expression selected for the source question. The consecutive case follows by setting b=a+1.",
+          "definitions": "The natural coefficient span is the additive closure of {a,b}. The quotient is its comap by multiplication by p. The auxiliary terms and floor-log expression agree with the frozen display.",
+          "hypotheses": "Lean quantifies over natural a, b and p with all three positive and only a and b coprime, as in Open Problem 1.1.",
+          "reviewer": "site-review-8a60ToM1ZCjq400j28JvxULscpnOuAruN1Xt40wYHcs",
+          "scope": "The proposition covers the full greatest-gap domain and the consecutive specialization. The adjacent genus question asks for the count of gaps.",
+          "source_statement": "Liu’s §1, Open Problem 1.1 on printed and PDF p. 3 asks for a closed formula for the Frobenius number of the quotient and expressly asks what happens when b=a+1."
+        },
+        "dependencies": "The target imports Mathlib for additive submonoids, coprimality, real arithmetic, integer floor and Real.logb. The solution cites the second conjunct of the pinned upstream theorem.",
+        "domains": "Natural coefficients and quotient elements are nonnegative. All three parameters are positive naturals. Fractions and logarithm use real arithmetic with a final integer floor.",
+        "evidence": {
+          "audit_sha256": "f65534878a8ecd2f9b4c35b4adcf55fcd0fbdd9675eeda150351f54f1f5ccf2f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83727c3d35ad13a1fb4cb9ca3b6212cb7ed26c7cb07c88a997355c4f283faf8c"
+        },
+        "nonvacuity": "The admissible inputs (2,3,1) and (2,3,2) exhibit a quotient with greatest gap 1 and a full quotient, respectively.",
+        "preparer": "site-publication-0c6184c4af83e7667a515fbf4928be1e88d1a6a1",
+        "reviewer": "site-review-8a60ToM1ZCjq400j28JvxULscpnOuAruN1Xt40wYHcs",
+        "source_sha256": "5b9298c768d58472caafa695d32faac7aaecbfbfd71472974b87b45f0440947d",
+        "target_digest": "6e2d0aa2c6e71ec8215133307072cb8e587992f45bee343640af38cbb9952b27"
+      },
       "source": {
         "authors": [
           "Feihu Liu"
@@ -34,7 +58,7 @@
         "revision": "0c6184c4af83e7667a515fbf4928be1e88d1a6a1",
         "sha256": "5b9298c768d58472caafa695d32faac7aaecbfbfd71472974b87b45f0440947d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e2d0aa2c6e71ec8215133307072cb8e587992f45bee343640af38cbb9952b27"
     }
   }
